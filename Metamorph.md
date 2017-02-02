@@ -24,7 +24,7 @@ Literalen.
 
 ### Literale selektieren
 
-Das Selektieren von Literalen ist eine Grundoperation in Metamorph. Sie 
+Das Selektieren von Literalen ist eine Grundoperation in Metamorph. Sie
 geschieht über das `<data>`-Statement. Das `source`-Attribut definiert, welche Literalnamen selektiert werden sollen:
 
 ```xml
@@ -40,24 +40,24 @@ werden durch Punkte voneinander abgetrennt, beispielsweise so:
   selektiert das Muster `ab?` alle Literalpfade mit drei Zeichen, die mit den
   Buchstaben `ab` beginnen.
 * Das **Sternchen `*`** ist ein Platzhalter für beliebig viele Zeichen. Das
-  Muster `ab*` selektiert bspw. alle Literalpfade die mit den Buchstaben 
+  Muster `ab*` selektiert bspw. alle Literalpfade die mit den Buchstaben
   `ab` beginnen.
 * Das **Pipe-Symbol `|`** erlaubt es mehr als ein Muster im `source`-Attribut
-  anzugeben. Der Ausdruck `ab|cd` erfasst beispielsweise alle Literale, die 
+  anzugeben. Der Ausdruck `ab|cd` erfasst beispielsweise alle Literale, die
   `ab` oder `cd` heißen.
 
 ### Literale umbenennen
 
-Mit dem optionalen `name`-Attribut kann ein Ausgabename für ein Literal 
+Mit dem optionalen `name`-Attribut kann ein Ausgabename für ein Literal
 festgelegt werden:
 
 ```xml
 <data source="SOURCE-PATTERN" name="NAME" />
 ```
 
-Im Gegensatz zum `source`-Attribut definiert das `name`-Attribut kein 
-Pfadmuster sondern einen einzelnen Literalnamen auch wenn der Name Punkte 
-enthält. Ist das `name`-Attribut nicht vorhanden, wird der ursprüngliche 
+Im Gegensatz zum `source`-Attribut definiert das `name`-Attribut kein
+Pfadmuster sondern einen einzelnen Literalnamen auch wenn der Name Punkte
+enthält. Ist das `name`-Attribut nicht vorhanden, wird der ursprüngliche
 Literalname verwendet.
 
 ### Literalwerte modifizieren
@@ -99,7 +99,7 @@ Eine Auswahl der Funktionen, die im `<data>`-Statement verwendet werden können:
   Gruppe bspw. über `${1}`). Ist das `format`-Argument nicht angegeben, wird der
   unveränderte Literalwert weitergegeben.
 * `<trim />`: Entfernt Leerzeichen am Anfang und Ende des Literalwerts.
-* `<occurrence only="PATTERN" />`: Gibt Literalwerte abhängig von der 
+* `<occurrence only="PATTERN" />`: Gibt Literalwerte abhängig von der
   Reihenfolge ihres Auftretens weiter. Ist Pattern eine Zahl _n_, wird nur der
   _n_-te Literalwert weitergegeben. Alternativ ist es auch möglich die Muster
   `lessThan n` und `moreThan n` zu verwenden, um nur die ersten _n_ Literalwerte
@@ -122,7 +122,7 @@ Kollektoren) und generieren aus den gesammelten Literalen eine Ausgabe.
 ### Mehrere Literale zu einem Neuen kombinieren
 
 Der `<combine>`-Kollektor ermöglicht es, Literalwerte in Variablen zu sammeln,
-die dann verwendet werden können, um den Namen und Wert des generierten 
+die dann verwendet werden können, um den Namen und Wert des generierten
 Literals zu bilden:
 
 ```xml
@@ -132,14 +132,14 @@ Literals zu bilden:
 </combine>
 ```
 
-Die `data`-Statements innerhalb des `<combine>`-Kollektors erzeugen keine 
+Die `data`-Statements innerhalb des `<combine>`-Kollektors erzeugen keine
 Literale, sondern legen die empfangenen Werte in Variablen ab. Diese Variablen
-können dann in die `name`- und `value`-Attributen des `<combine>`-Kollektors in 
+können dann in die `name`- und `value`-Attributen des `<combine>`-Kollektors in
 der Schreibweise `${VARIABLENNAME}` eingefügt werden.
 
 ### Entitäten anlegen
 
-Zur Gruppierung von Literalen in einer Entität kann der `<entity>`-Kollektor 
+Zur Gruppierung von Literalen in einer Entität kann der `<entity>`-Kollektor
 verwendet werden:
 
 ```xml
@@ -172,7 +172,7 @@ haben oder nicht.
 
 ### `reset`: Zurücksetzen von Kollektoren
 
-Mit dem `reset`-Attribut kann ein Kollektor nach der Ausgabe wieder 
+Mit dem `reset`-Attribut kann ein Kollektor nach der Ausgabe wieder
 zurückgesetzt werden. D.h. er vergisst alle bereits empfangenen Werte von den
 Statements in seinem Rumpf.
 
@@ -199,7 +199,7 @@ The following code snippet shows the high level organization of a Metamorph defi
 
 The root element `<metamorph>` has two attributes: One indicates the Metamorph version the document is intended to work with; the second indicates the character used to separate entity names. Within the `<metamorph>` tag there are four sections:
 The first and optional one holds metadata for the definition file. The second section - also optional - holds definition of macros.
-The `<rules>` block defines the actual transformation rules. 
+The `<rules>` block defines the actual transformation rules.
 Finally the optional `<maps>` block allows to define maps/dictionaries for lookup functionality.
 
 ## Addressing Pieces of Data
@@ -210,7 +210,7 @@ The `<data>` tag is used to receive literals. Use the `source` attribute to addr
 <data source="entityname.literalname" name="newName" />
 ```
 
-The value is then sent to the downstream data flow element under the name `newName`. It is thus the most basic form of mapping data. 
+The value is then sent to the downstream data flow element under the name `newName`. It is thus the most basic form of mapping data.
 
 The `source` attribute also accepts wildcards. For instance the `*`-wildcard: `<data source="person*" />` would match all literals with names starting with `person`: `person_name`, `person_age`, etc.
 Apart from the `*`-wildcard, the `?`-wildcard is supported. It matches exactly one arbitrary character.
@@ -273,7 +273,7 @@ forgetting to rename the data (removing the `@`) in the final processing step.
 In the case that an output depends on the values from more than one literal, we
 need to collect literals. Collectors are defined under the `<rules>` tag, just
 as `<data>` tags. `<data>` tags are put inside the respective collectors
-to indicate which literals are to be collected. 
+to indicate which literals are to be collected.
 
 Read more:
 
@@ -315,7 +315,7 @@ The `<vars>` section in the Metamorph definition can be used to set defaults:
 ## Defining Macros
 
 Macros can be defined within the `<macros>` tag and use the same parameter
-mechanism as code within the `<rules>` tag. 
+mechanism as code within the `<rules>` tag.
 Macros are called with the `<call-macro>` tag. Attributes
 of the tag are used as parameters:
 
@@ -335,7 +335,7 @@ of the tag are used as parameters:
 </rules>
 ```
 
-In this case, `literal_name` serves as a parameter (the name is arbitrary). In the macro definition itself, the parameter is addressed by `$[literal_name]`. 
+In this case, `literal_name` serves as a parameter (the name is arbitrary). In the macro definition itself, the parameter is addressed by `$[literal_name]`.
 
 Parameters are scoped, which means that the ones provided with the `call-macro` tag shadow global ones. Macros cannot be nested.
 
@@ -350,7 +350,7 @@ accommodate for such reuse, Metamorph offers an include mechanism based on
 [XInclude](http://www.w3.org/TR/xinclude/). The following snippet shows an example in which a `<map>` is included.
 
 ```xml
-<!-- main metamorph definition -->				
+<!-- main metamorph definition -->
 [...]
 <maps>
   <include href="src/test/resources/mymap.xml" parse="xml"
@@ -397,21 +397,20 @@ For more information, see:
 ```
 There are several important points to note: By default `<combine>` waits until at least one value from each `<data>` tag is received. If the collection is not complete on record end, no output is generated. After each output, the state of `<combine>` is reset. If one `<data>` tag receives literals repeatedly before the collection is complete only the last value will be retained.
 
-The standard behavior of `<combine>` can be controlled with several arguments: 
+The standard behavior of `<combine>` can be controlled with several arguments:
 
 ### flushWith
 
-`flushWith="name"` generates output on the occurrence of any literal or entity with _name_. Variables in the output pattern which are not yet bound to a value, are replaced with the empty string. Use `flushWith="record"` to set the record end as output trigger. 
+`flushWith="name"` generates output on the occurrence of any literal or entity with _name_. Variables in the output pattern which are not yet bound to a value, are replaced with the empty string. Use `flushWith="record"` to set the record end as output trigger.
 
 ### reset
 
-`reset="false"` disables the reset after output. 
+`reset="false"` disables the reset after output.
 
 ### sameEntity
 
 `sameEntity="true"` will reset the `<combine>` after each entity end and thus enforce combinations stemming from the same entities only. Note that the implementation only executes a reset if actually needed. Using `sameEntity="true"` has thus no negative impact on performance.
 
- 
 ## concat
 
 Collects all received values and concatenates them on record end. `flushWith="name"`
@@ -452,7 +451,7 @@ choose, etc. ) tags.
 ## tuples
 
 Collects literals from the enclosed sources and emits all possible combinations of them when
-flushed.  The `minN` option is used to set a minimum of different sources to be received.  If
+flushed.  The `minN` option is used to set a minimum of dources to be received.  If
 less than `minN` are received no tuples are emitted.
 
 ## square
@@ -490,7 +489,7 @@ For more information, see also:
 
 ## compose
 
-Wraps the value in a prefix and postfix.
+Wraps the value in a prefix and postfix.
 
 ```xml
 in: ("a", "b"), ("c", "d"), ...
@@ -519,7 +518,7 @@ out: ("a", "1"), ("c", "2"), ...
 
 ## regexp
 
-Regexp matching. Returns the first occurrence of a pattern. The pattern is a Java regex
+Regexp matching. Returns the first occurrence of a pattern. The pattern is a Java regex
 [Pattern](http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html).
 
 ```xml
@@ -612,7 +611,7 @@ out: ("b", "turtle"), ...
 
 ## isbn
 
-ISBN cleaning, checkdigit verication and transformation between ISBN 10 and ISBN 13.
+ISBN cleaning, checkdigit verification and transformation between ISBN 10 and ISBN 13.
 
 ## equals
 
@@ -719,12 +718,12 @@ Take for instance an operation in which you want to replace values according to 
     <entry name="B" value="audiovisual" />
     <entry name="O" value="online" />
   </lookup>
-</data>	
+</data>
 ```
 
 ## Defining Maps
 
-The same lookup tables may be used in different places in a Metamorph definition. To enable reuse, a map/dictionary can be defined separately from the respective lookup function. 
+The same lookup tables may be used in different places in a Metamorph definition. To enable reuse, a map/dictionary can be defined separately from the respective lookup function.
 In the following listing the `<lookup>` function refers to the table using the name `material`:
 
 ```xml
@@ -786,7 +785,7 @@ first is to write a Java class. The second is to load a JavaScript file.
 
 ## Java
 
-You may use Java classes as functions using the `<java>` tag: 
+You may use Java classes as functions using the `<java>` tag:
 
 ```xml
 <data source="data">
@@ -803,7 +802,7 @@ JavaDoc and code for more details.
 ## JavaScript
 
 To invoke a JavaScript function, use the `<script>` tag as shown in the following listing:
- 
+
 ```xml
 <data source="X">
   <script file="script.js" invoke="emphasize" />
@@ -878,7 +877,7 @@ If `A` happens only once but after `B`s, the `B`s must be delayed by buffering t
 <combine name="" value="${a}" reset="false">
   <data source="A" name="a" />
   <data source="B">
-    <buffer />   
+    <buffer />
   </data>
 </combine>
 ```
@@ -911,17 +910,17 @@ This is a variation of "Emitting value of A whenever B occurs".
 Imagine a record which stores all variant names of a person in the entity `028@`. We want to combine the name with the person ID which occurs only once per record in `003@.0`. We need to flush the collector to avoid the mixing of name parts between different name, but would like to retain the ID.
 
 The solution is:
- 
+
 ```xml
 <combine name="name" value="${surname}${forename}, ${id}" flushWith="028@" reset="true">
   <combine name="id" value="${value}" reset="false">
     <data source="028@" />
-    <data source="003@.0" name="value" /> 
+    <data source="003@.0" name="value" />
   </combine>
-      
-  <data source="028@.a" name="surname" />  
-  <data source="028@.d" name="forename" />  
- </combine>  
+
+  <data source="028@.a" name="surname" />
+  <data source="028@.d" name="forename" />
+ </combine>
 ```
 The ID is re-emitted for every entity `028@`. The `reset="false"` in the inner `<combine>` assures that the ID is retained for the next occurrence of entity `028@`.
 
@@ -998,7 +997,7 @@ processing is terminated which may not be the preferred action. Imagine
 processing a million records. One normally prefers to log any error but continue
 the processing.
 For this reason an error handler may be registered with the Metamorph object. It
-catches all exceptions occurring in the Metamorph object and below. 
+catches all exceptions occurring in the Metamorph object and below.
 
 ```java
 metamorph.setErrorHandler(new MetamorphErrorHandler() {
@@ -1019,24 +1018,24 @@ easily be expressed in XML:
 
 ```xml
 <metamorph-test version="1.0"
-    xmlns="http://www.culturegraph.org/metamorph-test" 
+    xmlns="http://www.culturegraph.org/metamorph-test"
     xmlns:mm="http://www.culturegraph.org/metamorph"
     xmlns:cgxml="http://www.culturegraph.org/cgxml">
   <test-case name="My Testcase1">
     <input type="text/x-cg+xml">
-	  <!-- your test input goes here -->           
+      <!-- your test input goes here -->
     </input>
     <transformation type="text/x-metamorph+xml">
-      <!-- the metamorph definition you want to test goes here  -->   
+      <!-- the metamorph definition you want to test goes here  -->
     </transformation>
     <result type="text/x-cg+xml">
-      <!-- the expected result goes here  -->  
+      <!-- the expected result goes here  -->
     </result>
   </test-case>
 </metamorph-test>
 ```
 
-As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/metastream-readers.properties). 
+As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/metastream-readers.properties).
 
 In the example above, the Metamorph transformation was part of the test case. In real world scenarios it is much more likely that you want to test transformations in an existing file. This can be achieved by specifying a `src` attribute on the `<transformation>` element:
 
@@ -1051,7 +1050,7 @@ In the example above, the Metamorph transformation was part of the test case. In
     </input>
     <transformation type="text/x-metamorph+xml" src="path/to/metamorph/resource.xml" />
     <result type="text/x-formeta">
-	  record-id {
+      record-id {
         literal1: result-value
       }
     </result>
@@ -1087,18 +1086,18 @@ file with the same name as the binding class. The XML files are expected to be
 located in the same folder as the binding class. The rationale is that both
 belong together and separating them would be confusing. Collocating the XML
 files with the class files is causing trouble with some build environments,
-though. In the case of Maven, there is a straightforward remedy. Add the following code to your POM: 
+though. In the case of Maven, there is a straightforward remedy. Add the following code to your POM:
 
 ```xml
 <testResources>
   <testResource>
     <directory>src/test/java</directory>
-    <excludes><exclude>**/*.java</exclude></excludes>	
+    <excludes><exclude>**/*.java</exclude></excludes>
   </testResource>
   <testResource>
     <directory>src/test/resources</directory>
   </testResource>
-</testResources> 
+</testResources>
 ```
 
 Here is an example test output in Eclipse:
