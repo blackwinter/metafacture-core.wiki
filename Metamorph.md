@@ -176,6 +176,8 @@ Mit dem `reset`-Attribut kann ein Kollektor nach der Ausgabe wieder
 zurückgesetzt werden. D.h. er vergisst alle bereits empfangenen Werte von den
 Statements in seinem Rumpf.
 
+[↑ TOC](#toc)
+
 # [User Guide](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-User-Guide)
 
 This document provides an introduction to the Metafacture Morph language (short: Metamorph). Metamorph is a declarative flow oriented language in which transformations of arbitrary metadata/semi-structured data can be defined using XML.
@@ -370,6 +372,8 @@ namespace to insert an external XML file into your definition. The included file
 must be valid XML itself, containing syntactically valid tags from the Metamorph
 namespace.
 
+[↑ TOC](#toc)
+
 # [Collectors](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-collectors)
 
 In the case that an output depends on the values from more than one literal, we need to collect literals.
@@ -470,6 +474,8 @@ Collects literals to rearrange them as an entity. Use the argument name to assig
 the entity. Further arguments are `sameEntity`, `flushWith` and `reset`. Note that the `<entity>`
 tag can only appear as child of the `<rules>` tag or another entity tag as it does not output
 a literal.
+
+[↑ TOC](#toc)
 
 # [Functions](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-functions)
 
@@ -680,7 +686,7 @@ UTF-8 normalization. Brings umlauts into canonical form.
 
 ## occurrence
 
-Filtering based on occurrence.
+Filtering based on occurrence.
 
 ```xml
 in: ("a", "hamster"), ("b", "turtle"), ("c", "butterfly"), ...
@@ -693,6 +699,8 @@ in: ("a", "hamster"), ("b", "turtle"), ("c", "butterfly"), ...
 <occurrence only="moreThan 2" />
 out: ("c", "butterfly"), ...
 ```
+
+[↑ TOC](#toc)
 
 # [Data Lookup](https://github.com/culturegraph/metafacture-core/wiki/Data-lookup)
 
@@ -768,6 +776,8 @@ metamorph.putMap("name of map", map);
 
 __Important:__ If your `Map` implementation allocates resources which need to be closed eventually (database connections etc.), let it implement the `java.io.Closeable` interface. Metamorph keeps track of all `Closable`s and will call the `close()` method upon `closeStream()`.
 
+[↑ TOC](#toc)
+
 # [Integration](https://github.com/culturegraph/metafacture-core/wiki/Integration-of-Java-and-JavaScript)
 
 In case the predefined functions for data processing are not sufficient, two
@@ -810,6 +820,8 @@ function emphasize(val) {
   return "<em>" + val + "</em>";
 }
 ```
+
+[↑ TOC](#toc)
 
 # [Cookbook](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-Cookbook)
 
@@ -913,6 +925,8 @@ The solution is:
 ```
 The ID is re-emitted for every entity `028@`. The `reset="false"` in the inner `<combine>` assures that the ID is retained for the next occurrence of entity `028@`.
 
+[↑ TOC](#toc)
+
 # [Framework](https://github.com/culturegraph/metafacture-core/wiki/Framework-User-Guide)
 
 This page explains how to create Metafacture objects and how to assemble them to form a processing pipeline. We use as an example a simple pipeline containing a Metamorph instance.
@@ -994,6 +1008,8 @@ metamorph.setErrorHandler(new MetamorphErrorHandler() {
   }
 });
 ```
+
+[↑ TOC](#toc)
 
 # [Testing](https://github.com/culturegraph/metafacture-core/wiki/Testing-Framework-for-Metamorph)
 
@@ -1091,3 +1107,5 @@ Here is an example test output in Eclipse:
 
 The root element is the binding class. Its children are the XML files, with the actual
 tests as leafs.
+
+[↑ TOC](#toc)
