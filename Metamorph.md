@@ -382,7 +382,7 @@ Collectors are defined under the `<rules>` tag, just as `<data>` tags. `<data>` 
 For more information, see:
 
 * [Metamorph Cookbook](#cookbook)
-* [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/morph/collectors)
+* [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/metamorph/collectors)
 * [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/schemata/metamorph.xsd)
 
 ## combine
@@ -484,7 +484,7 @@ and output zero to n name-value pairs.
 For more information, see also:
 
 * [Metamorph Cookbook](#cookbook)
-* [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/morph/functions)
+* [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/metamorph/functions)
 * [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/schemata/metamorph.xsd)
 
 ## compose
@@ -789,7 +789,7 @@ You may use Java classes as functions using the `<java>` tag:
 
 ```xml
 <data source="data">
-  <java class="org.culturegraph.mf.morph.functions.Compose" prefix="Hula " />
+  <java class="org.culturegraph.mf.metamorph.functions.Compose" prefix="Hula " />
 </data>
 ```
 
@@ -1035,7 +1035,7 @@ easily be expressed in XML:
 </metamorph-test>
 ```
 
-As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/metastream-readers.properties).
+As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/test-readers.properties).
 
 In the example above, the Metamorph transformation was part of the test case. In real world scenarios it is much more likely that you want to test transformations in an existing file. This can be achieved by specifying a `src` attribute on the `<transformation>` element:
 
@@ -1079,7 +1079,7 @@ import org.junit.runner.RunWith;
 public final class MyTest {/*bind to xml test*/}
 ```
 
-The `RunWith` annotation instructs JUnit to let `org.culturegraph.metamorph.test.MetamorphTestSuite` handle the testing.
+The `RunWith` annotation instructs JUnit to let `org.culturegraph.mf.test.MetamorphTestSuite` handle the testing.
 Use the `TestDefinitions` annotation to tell `MetamorphTestSuite` were to look
 for tests. If no such annotation is found, `MetamorphTestSuite` looks for an XML
 file with the same name as the binding class. The XML files are expected to be
