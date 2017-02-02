@@ -797,7 +797,7 @@ The class must implement the `Function` interface. For each attribute
 provided in the `<java>` tag, a respective `set` method is called
 right after instantiation. This mechanism correctly handles the types `String`, `boolean` and `int`. A separate class is instantiated for
 each use in Metamorph definition. A `Function` may thus maintain a state. See the
-JavaDoc and code for more details.
+[JavaDoc](https://javadoc.io/page/org.culturegraph/metafacture-core/4.0.0/org/culturegraph/mf/metamorph/api/Function.html) and [code](https://github.com/culturegraph/metafacture-core/tree/master/src/main/java/org/culturegraph/mf/metamorph/functions) for more details.
 
 ## JavaScript
 
