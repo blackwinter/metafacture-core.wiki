@@ -13,7 +13,7 @@
 ## External resources
 
 * [Metamorph Book (work in progress, very early version)](http://b3e.net/metamorph-book/latest/)
-* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/schemata/metamorph.xsd)
+* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 # [Overview](https://github.com/cboehme/metafacture-kompakt/blob/master/workshop-material/metamorph-refcard.md)
 
@@ -182,7 +182,7 @@ Statements in seinem Rumpf.
 
 This document provides an introduction to the Metafacture Morph language (short: Metamorph). Metamorph is a declarative flow oriented language in which transformations of arbitrary metadata/semi-structured data can be defined using XML.
 
-The following code snippet shows the high level organization of a Metamorph definition (See also [metamorph.xsd](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/schemata/metamorph.xsd)).
+The following code snippet shows the high level organization of a Metamorph definition (See also [metamorph.xsd](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)).
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -383,7 +383,7 @@ For more information, see:
 
 * [Metamorph Cookbook](#cookbook)
 * [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/metamorph/collectors)
-* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/schemata/metamorph.xsd)
+* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 ## combine
 
@@ -485,7 +485,7 @@ For more information, see also:
 
 * [Metamorph Cookbook](#cookbook)
 * [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/metamorph/functions)
-* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/schemata/metamorph.xsd)
+* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 ## compose
 
