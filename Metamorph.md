@@ -12,6 +12,7 @@
 
 ## External resources
 
+* [Dokumentation Metamorph (linked-swissbib)](https://swissbib.gitlab.io/metamorph-doku/)
 * [Metamorph Book (work in progress, very early version)](http://b3e.net/metamorph-book/latest/)
 * [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
