@@ -520,7 +520,7 @@ out: ("a", "1"), ("c", "2"), ...
 ## regexp
 
 Regexp matching. Returns the first occurrence of a pattern. The pattern is a Java regex
-[Pattern](http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html).
+[Pattern](http://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).
 
 ```xml
 in: ("a", "baum"), ("b", "pflaume"), ("d", "apfel"), ...
@@ -539,7 +539,7 @@ out: ("b", "1789-1900"), ...
 ## replace
 
 Replaces a pattern with a string. The pattern is a Java regex
-[Pattern](http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html).
+[Pattern](http://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html).
 
 ```xml
 in: ("a", "abcde"), ("c", "efg"), ...
@@ -573,7 +573,7 @@ out: ("a", "34"), ...
 
 ## lookup
 
-Lookup and replace based on a data table. See also [Data Lookup](#data-ookup).
+Lookup and replace based on a data table. See also [Data Lookup](#data-lookup).
 
 ```xml
 in: ("a", "en"), ("b", "es"), ("c", "xy") ...
@@ -798,7 +798,7 @@ The class must implement the `Function` interface. For each attribute
 provided in the `<java>` tag, a respective `set` method is called
 right after instantiation. This mechanism correctly handles the types `String`, `boolean` and `int`. A separate class is instantiated for
 each use in Metamorph definition. A `Function` may thus maintain a state. See the
-[JavaDoc](https://javadoc.io/page/org.culturegraph/metafacture-core/4.0.0/org/culturegraph/mf/metamorph/api/Function.html) and [code](https://github.com/metafacture/metafacture-core/tree/master/src/main/java/org/metafacture/metamorph/functions) for more details.
+[JavaDoc](https://javadoc.io/static/org.metafacture/metamorph-api/5.1.0/org/metafacture/metamorph/api/Function.html) and [code](https://github.com/metafacture/metafacture-core/tree/master/metamorph/src/main/java/org/metafacture/metamorph/functions) for more details.
 
 ## JavaScript
 
@@ -1036,7 +1036,7 @@ easily be expressed in XML:
 </metamorph-test>
 ```
 
-As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/metafacture/metafacture-core/blob/master/src/main/resources/test-readers.properties).
+As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/metafacture/metafacture-core/blob/master/metamorph-test/src/main/resources/test-readers.properties).
 
 In the example above, the Metamorph transformation was part of the test case. In real world scenarios it is much more likely that you want to test transformations in an existing file. This can be achieved by specifying a `src` attribute on the `<transformation>` element:
 
