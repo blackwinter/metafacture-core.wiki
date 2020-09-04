@@ -14,7 +14,7 @@
 
 * [Dokumentation Metamorph (linked-swissbib)](https://swissbib.gitlab.io/metamorph-doku/)
 * [Metamorph Book (work in progress, very early version)](http://b3e.net/metamorph-book/latest/)
-* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
+* [Metamorph Schema](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 # [Overview](https://github.com/cboehme/metafacture-kompakt/blob/master/workshop-material/metamorph-refcard.md)
 
@@ -179,11 +179,11 @@ Statements in seinem Rumpf.
 
 [↑ TOC](#toc)
 
-# [User Guide](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-User-Guide)
+# [User Guide](https://github.com/metafacture/metafacture-core/wiki/Metamorph-User-Guide)
 
 This document provides an introduction to the Metafacture Morph language (short: Metamorph). Metamorph is a declarative flow oriented language in which transformations of arbitrary metadata/semi-structured data can be defined using XML.
 
-The following code snippet shows the high level organization of a Metamorph definition (See also [metamorph.xsd](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)).
+The following code snippet shows the high level organization of a Metamorph definition (See also [metamorph.xsd](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)).
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -375,7 +375,7 @@ namespace.
 
 [↑ TOC](#toc)
 
-# [Collectors](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-collectors)
+# [Collectors](https://github.com/metafacture/metafacture-core/wiki/Metamorph-collectors)
 
 In the case that an output depends on the values from more than one literal, we need to collect literals.
 Collectors are defined under the `<rules>` tag, just as `<data>` tags. `<data>` tags are put inside the respective collectors to indicate which literals are to be collected. The following paragraphs briefly introduce the different collectors available. Note that all types of collectors except `<entity>` can be nested. Post-processing steps can be added to all types of collectors by using the `<postprocess>` tag.
@@ -383,8 +383,8 @@ Collectors are defined under the `<rules>` tag, just as `<data>` tags. `<data>` 
 For more information, see:
 
 * [Metamorph Cookbook](#cookbook)
-* [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/metamorph/collectors)
-* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
+* [Test Cases](https://github.com/metafacture/metafacture-core/tree/master/metamorph/src/test/java/org/metafacture/metamorph/collectors)
+* [Metamorph Schema](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 ## combine
 
@@ -447,7 +447,7 @@ If, however `("data1", "a")` was missing, the output would be `("data2", "b")`.
 ## group
 
 Use it to set name, value or both only once for an entire group of data or collect (combine,
-choose, etc. ) tags.
+choose, etc.) tags.
 
 ## tuples
 
@@ -477,7 +477,7 @@ a literal.
 
 [↑ TOC](#toc)
 
-# [Functions](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-functions)
+# [Functions](https://github.com/metafacture/metafacture-core/wiki/Metamorph-functions)
 
 Functions take as input name-value pairs, subsequently written as `(name, value)`,
 and output zero to n name-value pairs.
@@ -485,8 +485,8 @@ and output zero to n name-value pairs.
 For more information, see also:
 
 * [Metamorph Cookbook](#cookbook)
-* [Test Cases](https://github.com/culturegraph/metafacture-core/tree/master/src/test/java/org/culturegraph/mf/metamorph/functions)
-* [Metamorph Schema](https://github.com/culturegraph/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
+* [Test Cases](https://github.com/metafacture/metafacture-core/tree/master/src/test/java/org/metafacture/metamorph/functions)
+* [Metamorph Schema](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 ## compose
 
@@ -702,7 +702,7 @@ out: ("c", "butterfly"), ...
 
 [↑ TOC](#toc)
 
-# [Data Lookup](https://github.com/culturegraph/metafacture-core/wiki/Data-lookup)
+# [Data Lookup](https://github.com/metafacture/metafacture-core/wiki/Data-lookup)
 
 A certain group of functions takes a map/dictionary as argument: `<lookup>`, `<whitelist>`, `<blacklist>` etc.
 In this section, the usage of such maps will be explained. We start with a simple example of data lookup.
@@ -778,7 +778,7 @@ __Important:__ If your `Map` implementation allocates resources which need to be
 
 [↑ TOC](#toc)
 
-# [Integration](https://github.com/culturegraph/metafacture-core/wiki/Integration-of-Java-and-JavaScript)
+# [Integration](https://github.com/metafacture/metafacture-core/wiki/Integration-of-Java-and-JavaScript)
 
 In case the predefined functions for data processing are not sufficient, two
 choices to extend Metamorph scripts with customized code are at disposal: The
@@ -798,7 +798,7 @@ The class must implement the `Function` interface. For each attribute
 provided in the `<java>` tag, a respective `set` method is called
 right after instantiation. This mechanism correctly handles the types `String`, `boolean` and `int`. A separate class is instantiated for
 each use in Metamorph definition. A `Function` may thus maintain a state. See the
-[JavaDoc](https://javadoc.io/page/org.culturegraph/metafacture-core/4.0.0/org/culturegraph/mf/metamorph/api/Function.html) and [code](https://github.com/culturegraph/metafacture-core/tree/master/src/main/java/org/culturegraph/mf/metamorph/functions) for more details.
+[JavaDoc](https://javadoc.io/page/org.culturegraph/metafacture-core/4.0.0/org/culturegraph/mf/metamorph/api/Function.html) and [code](https://github.com/metafacture/metafacture-core/tree/master/src/main/java/org/metafacture/metamorph/functions) for more details.
 
 ## JavaScript
 
@@ -823,7 +823,7 @@ function emphasize(val) {
 
 [↑ TOC](#toc)
 
-# [Cookbook](https://github.com/culturegraph/metafacture-core/wiki/Metamorph-Cookbook)
+# [Cookbook](https://github.com/metafacture/metafacture-core/wiki/Metamorph-Cookbook)
 
 See also:
 
@@ -832,7 +832,7 @@ See also:
 
 ## Emitting value of A if A occurs, but "x" if A is missing
 
-**Please note that this example is outdated:** As of Metafacture version 1.2.0 you can use the new `if`-statement to conditionally emit a value. See [this commit](https://github.com/culturegraph/metafacture-core/commit/0530d6ad72ced992b479bff94d6f56bbef77bb2d) for an example.
+**Please note that this example is outdated:** As of Metafacture version 1.2.0 you can use the new `if`-statement to conditionally emit a value. See [this commit](https://github.com/metafacture/metafacture-core/commit/0530d6ad72ced992b479bff94d6f56bbef77bb2d) for an example.
 
 Use `<choose>` to give preference to `A`. Add a data source for `_id` as fallback (the record ID literal `_id` is guaranteed to occur in every record).
 
@@ -859,7 +859,7 @@ In this case, the fallback is `E`. Note that `<choose>` needs to be flushed with
 
 ## Emitting value of A whenever B occurs
 
-**Please note that this example is outdated:** As of Metafacture version 1.2.0 you can use the new `if`-statement to conditionally emit a value. See [this commit](https://github.com/culturegraph/metafacture-core/commit/0530d6ad72ced992b479bff94d6f56bbef77bb2d) for an example.
+**Please note that this example is outdated:** As of Metafacture version 1.2.0 you can use the new `if`-statement to conditionally emit a value. See [this commit](https://github.com/metafacture/metafacture-core/commit/0530d6ad72ced992b479bff94d6f56bbef77bb2d) for an example.
 
 If `A` happens only once and before `B`s:
 
@@ -885,7 +885,7 @@ If `A` happens only once but after `B`s, the `B`s must be delayed by buffering t
 
 ## Emitting value of A whenever B *not* occurs
 
-**Please note that this example is outdated:** As of Metafacture version 1.2.0 you can use the new `if`-statement to conditionally emit a value. See [this commit](https://github.com/culturegraph/metafacture-core/commit/0530d6ad72ced992b479bff94d6f56bbef77bb2d) for an example.
+**Please note that this example is outdated:** As of Metafacture version 1.2.0 you can use the new `if`-statement to conditionally emit a value. See [this commit](https://github.com/metafacture/metafacture-core/commit/0530d6ad72ced992b479bff94d6f56bbef77bb2d) for an example.
 
 ```xml
 <combine name="" value="${a}" reset="false">
@@ -927,7 +927,7 @@ The ID is re-emitted for every entity `028@`. The `reset="false"` in the inner `
 
 [↑ TOC](#toc)
 
-# [Framework](https://github.com/culturegraph/metafacture-core/wiki/Framework-User-Guide)
+# [Framework](https://github.com/metafacture/metafacture-core/wiki/Framework-User-Guide)
 
 This page explains how to create Metafacture objects and how to assemble them to form a processing pipeline. We use as an example a simple pipeline containing a Metamorph instance.
 
@@ -1011,7 +1011,7 @@ metamorph.setErrorHandler(new MetamorphErrorHandler() {
 
 [↑ TOC](#toc)
 
-# [Testing](https://github.com/culturegraph/metafacture-core/wiki/Testing-Framework-for-Metamorph)
+# [Testing](https://github.com/metafacture/metafacture-core/wiki/Testing-Framework-for-Metamorph)
 
 Testing Metamorph definition files follows a simple pattern. Given the
 respective definition and an input, a specific output is expected. This can
@@ -1036,7 +1036,7 @@ easily be expressed in XML:
 </metamorph-test>
 ```
 
-As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/culturegraph/metafacture-core/blob/master/src/main/resources/test-readers.properties).
+As of Metafacture 3.0.0, arbitrary data formats can be used to define the input and the expected result. The only requirement is that a reader for the specified mime-type is registered in [metastream-readers.properties](https://github.com/metafacture/metafacture-core/blob/master/src/main/resources/test-readers.properties).
 
 In the example above, the Metamorph transformation was part of the test case. In real world scenarios it is much more likely that you want to test transformations in an existing file. This can be achieved by specifying a `src` attribute on the `<transformation>` element:
 
@@ -1103,7 +1103,7 @@ though. In the case of Maven, there is a straightforward remedy. Add the followi
 
 Here is an example test output in Eclipse:
 
-![screenshot](https://github.com/culturegraph/metafacture-core/wiki/img/junit.png)
+![screenshot](https://github.com/metafacture/metafacture-core/wiki/img/junit.png)
 
 The root element is the binding class. Its children are the XML files, with the actual
 tests as leafs.
