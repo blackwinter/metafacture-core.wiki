@@ -790,7 +790,7 @@ You may use Java classes as functions using the `<java>` tag:
 
 ```xml
 <data source="data">
-  <java class="org.culturegraph.mf.metamorph.functions.Compose" prefix="Hula " />
+  <java class="org.metafacture.metamorph.functions.Compose" prefix="Hula " />
 </data>
 ```
 
@@ -1071,8 +1071,8 @@ How to integrate such a test definition written in XML into JUnit? JUnit feeds
 on Java classes. Thus we need to provide such a class as a binding point:
 
 ```java
-import org.culturegraph.mf.test.MetamorphTestSuite;
-import org.culturegraph.mf.test.MetamorphTestSuite.TestDefinitions;
+import org.metafacture.metamorph.test.MetamorphTestSuite;
+import org.metafacture.metamorph.test.MetamorphTestSuite.TestDefinitions;
 import org.junit.runner.RunWith;
 
 @RunWith(MetamorphTestSuite.class)
@@ -1080,7 +1080,7 @@ import org.junit.runner.RunWith;
 public final class MyTest {/*bind to xml test*/}
 ```
 
-The `RunWith` annotation instructs JUnit to let `org.culturegraph.mf.test.MetamorphTestSuite` handle the testing.
+The `RunWith` annotation instructs JUnit to let `org.metafacture.metamorph.test.MetamorphTestSuite` handle the testing.
 Use the `TestDefinitions` annotation to tell `MetamorphTestSuite` were to look
 for tests. If no such annotation is found, `MetamorphTestSuite` looks for an XML
 file with the same name as the binding class. The XML files are expected to be
