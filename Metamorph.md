@@ -485,7 +485,7 @@ and output zero to n name-value pairs.
 For more information, see also:
 
 * [Metamorph Cookbook](#cookbook)
-* [Test Cases](https://github.com/metafacture/metafacture-core/tree/master/src/test/java/org/metafacture/metamorph/functions)
+* [Test Cases](https://github.com/metafacture/metafacture-core/tree/master/metamorph/src/test/java/org/metafacture/metamorph/functions)
 * [Metamorph Schema](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
 ## compose
