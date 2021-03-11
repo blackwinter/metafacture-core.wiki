@@ -452,7 +452,7 @@ choose, etc.) tags.
 ## tuples
 
 Collects literals from the enclosed sources and emits all possible combinations of them when
-flushed.  The `minN` option is used to set a minimum of dources to be received.  If
+flushed.  The `minN` option is used to set a minimum of sources to be received.  If
 less than `minN` are received no tuples are emitted.
 
 ## square
