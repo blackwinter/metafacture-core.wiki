@@ -644,7 +644,7 @@ Trim the value.
 
 ```xml
 in: ("a", "  hamster  "), ("b", "turtle  "), ...
-<trim string="hamster" />
+<trim />
 out: ("a", "hamster"), ("b", "turtle"), ...
 ```
 ## split
